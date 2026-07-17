@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramdas Coudinya — Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0B0F14;
+    --panel: #10161D;
+    --panel-line: #1E2731;
+    --paper: #E9EDF1;
+    --paper-dim: #9AA7B4;
+    --bronze: #C98A4A;
+    --silver: #B9C4CD;
+    --gold: #E8B54D;
+    --bronze-dim: rgba(201,138,74,0.14);
+    --silver-dim: rgba(185,196,205,0.10);
+    --gold-dim: rgba(232,181,77,0.14);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --maxw: 1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--font-display);
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,15,20,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--panel-line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:var(--font-mono);
+    font-size:14px; font-weight:600; letter-spacing:0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dots{display:flex; gap:4px;}
+  .brand .dots span{width:6px; height:6px; border-radius:50%; display:inline-block;}
+  .brand .dots span:nth-child(1){background:var(--bronze);}
+  .brand .dots span:nth-child(2){background:var(--silver);}
+  .brand .dots span:nth-child(3){background:var(--gold);}
+  .navlinks{display:flex; gap:28px; align-items:center;}
+  .navlinks a{
+    font-family:var(--font-mono);
+    font-size:13px; text-decoration:none; color:var(--paper-dim);
+    transition:color .15s ease;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--gold);}
+  .navlinks .resume-btn{
+    border:1px solid var(--panel-line);
+    padding:8px 14px; border-radius:4px; color:var(--paper);
+  }
+  .navlinks .resume-btn:hover{border-color:var(--gold); color:var(--gold);}
+  @media (max-width:720px){
+    .navlinks a:not(.resume-btn){display:none;}
+  }
+
+  /* ---------- HERO / PIPELINE ---------- */
+  header.hero{
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--panel-line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-kicker{margin-bottom:18px;}
+  h1.hero-title{
+    font-size:clamp(32px, 5vw, 54px);
+    line-height:1.08;
+    margin:0 0 18px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  h1.hero-title .accent{color:var(--gold);}
+  .hero-sub{
+    font-size:17px; color:var(--paper-dim); max-width:560px; line-height:1.6;
+    margin:0 0 40px;
+  }
+  .hero-cta{display:flex; gap:14px; margin-bottom:64px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono); font-size:13px;
+    padding:12px 20px; border-radius:4px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--gold); color:var(--ink); font-weight:600;}
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 6px 20px -6px rgba(232,181,77,0.5);}
+  .btn-ghost{border:1px solid var(--panel-line); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--silver); transform:translateY(-1px);}
+
+  /* Pipeline visualization: bronze -> silver -> gold, data flowing */
+  .pipeline{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+    border:1px solid var(--panel-line);
+    border-radius:8px;
+    overflow:hidden;
+    background:var(--panel);
+  }
+  .stage{
+    padding:24px 22px 26px;
+    position:relative;
+    border-right:1px solid var(--panel-line);
+  }
+  .stage:last-child{border-right:none;}
+  .stage-bronze{background:linear-gradient(180deg, var(--bronze-dim), transparent 70%);}
+  .stage-silver{background:linear-gradient(180deg, var(--silver-dim), transparent 70%);}
+  .stage-gold{background:linear-gradient(180deg, var(--gold-dim), transparent 70%);}
+  .stage-label{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    display:flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .stage-bronze .stage-label{color:var(--bronze);}
+  .stage-silver .stage-label{color:var(--silver);}
+  .stage-gold .stage-label{color:var(--gold);}
+  .stage-label .dot{width:7px; height:7px; border-radius:50%; background:currentColor;}
+  .stage-metric{
+    font-family:var(--font-mono);
+    font-size:clamp(22px,3vw,30px);
+    font-weight:600;
+    margin-bottom:4px;
+    color:var(--paper);
+  }
+  .stage-desc{font-size:13px; color:var(--paper-dim); line-height:1.5;}
+  .flow-arrow{
+    position:absolute; top:20px; right:-11px; z-index:2;
+    width:22px; height:22px;
+    background:var(--panel);
+    border:1px solid var(--panel-line);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .flow-arrow svg{width:11px; height:11px; opacity:0.7;}
+  @media (max-width:720px){
+    .pipeline{grid-template-columns:1fr;}
+    .stage{border-right:none; border-bottom:1px solid var(--panel-line);}
+    .stage:last-child{border-bottom:none;}
+    .flow-arrow{display:none;}
+  }
+  .flow-pulse{
+    position:absolute; top:0; left:0; height:2px; width:40px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation:flow 3.5s linear infinite;
+  }
+  @keyframes flow{
+    0%{left:-40px;}
+    100%{left:100%;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:72px 0; border-bottom:1px solid var(--panel-line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{margin-bottom:44px;}
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{
+    font-size:clamp(24px,3vw,32px); margin:0; font-weight:600; letter-spacing:-0.01em;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{display:flex; flex-direction:column; gap:1px; background:var(--panel-line);}
+  .project{
+    background:var(--ink);
+    padding:32px 28px;
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:32px;
+  }
+  @media (max-width:760px){
+    .project{grid-template-columns:1fr; gap:16px;}
+  }
+  .project-meta{display:flex; flex-direction:column; gap:10px;}
+  .project-tag{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--bronze);
+  }
+  .project-title{font-size:19px; font-weight:600; margin:0; line-height:1.3;}
+  .project-link{
+    font-family:var(--font-mono); font-size:12px; color:var(--paper-dim);
+    text-decoration:none; display:inline-flex; align-items:center; gap:6px; width:fit-content;
+    border-bottom:1px solid transparent;
+  }
+  .project-link:hover{color:var(--gold); border-color:var(--gold);}
+  .project-body p{
+    margin:0 0 12px; font-size:14.5px; line-height:1.65; color:var(--silver);
+  }
+  .project-body p strong{color:var(--paper); font-weight:600;}
+  .project-stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .chip{
+    font-family:var(--font-mono); font-size:11px;
+    padding:4px 10px; border-radius:20px;
+    border:1px solid var(--panel-line); color:var(--paper-dim);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--panel-line);}
+  @media (max-width:720px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-col{background:var(--ink); padding:28px;}
+  .skill-col-head{
+    display:flex; align-items:center; gap:10px; margin-bottom:20px;
+  }
+  .skill-col-head .dot{width:8px; height:8px; border-radius:50%;}
+  .skill-col.production .dot{background:var(--gold);}
+  .skill-col.projectlevel .dot{background:var(--silver);}
+  .skill-col-head span{font-family:var(--font-mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--paper-dim);}
+  .skill-list{display:flex; flex-wrap:wrap; gap:9px;}
+  .skill-list .chip{color:var(--paper);}
+  .skill-col.production .skill-list .chip{border-color:rgba(232,181,77,0.35);}
+  .skill-col.projectlevel .skill-list .chip{border-color:rgba(185,196,205,0.35);}
+  .skill-note{
+    font-family:var(--font-mono); font-size:12px; color:var(--paper-dim); margin-top:18px; line-height:1.6;
+  }
+
+  /* ---------- STRIP: education / cert ---------- */
+  .strip{
+    display:flex; gap:48px; flex-wrap:wrap;
+  }
+  .strip-item{flex:1; min-width:220px;}
+  .strip-item .eyebrow{margin-bottom:8px;}
+  .strip-item .strip-title{font-size:16px; font-weight:600; margin:0 0 4px;}
+  .strip-item .strip-sub{font-size:13.5px; color:var(--paper-dim);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{padding:64px 0 48px;}
+  .contact-title{
+    font-size:clamp(26px,4vw,40px); font-weight:600; margin:0 0 20px; letter-spacing:-0.01em;
+  }
+  .contact-links{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:56px;}
+  .contact-links a{
+    font-family:var(--font-mono); font-size:13.5px;
+    padding:12px 18px; border:1px solid var(--panel-line); border-radius:4px;
+    text-decoration:none; color:var(--paper);
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .contact-links a:hover{border-color:var(--gold); color:var(--gold);}
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    font-family:var(--font-mono); font-size:12px; color:var(--paper-dim);
+    padding-top:24px; border-top:1px solid var(--panel-line);
+  }
+
+  ::selection{background:var(--gold); color:var(--ink);}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <span class="dots"><span></span><span></span><span></span></span>
+      RAMDAS COUDINYA
+    </div>
+    <div class="navlinks">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="resume-btn" href="resume.pdf" download>Resume ↓</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-kicker eyebrow">Data Engineer — Bengaluru, India</div>
+    <h1 class="hero-title">I build pipelines that turn<br>raw data into <span class="accent">production-grade</span> gold.</h1>
+    <p class="hero-sub">3.5 years shipping Azure Lakehouse pipelines in production — ADLS Gen2, Databricks, Delta Lake, ADF — with project-level depth on AWS and GCP.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-ghost" href="https://github.com/RamdasCoundinya0716" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <div class="pipeline">
+      <div class="flow-pulse"></div>
+      <div class="stage stage-bronze">
+        <div class="stage-label"><span class="dot"></span>Bronze — Ingest</div>
+        <div class="stage-metric">10M+ / day</div>
+        <div class="stage-desc">Raw records landed via Event Hubs &amp; ADF into ADLS Gen2, resume/skip and retry logic built in.</div>
+        <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="stage stage-silver">
+        <div class="stage-label"><span class="dot"></span>Silver — Transform</div>
+        <div class="stage-metric">−35% latency</div>
+        <div class="stage-desc">PySpark on Databricks, Delta Lake merges, query latency cut through partitioning &amp; caching.</div>
+        <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="stage stage-gold">
+        <div class="stage-label"><span class="dot"></span>Gold — Serve</div>
+        <div class="stage-metric">−40% incidents</div>
+        <div class="stage-desc">Curated tables feeding BI &amp; ML consumers, with monitoring that cut production incident rate.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Selected work</div>
+      <h2>Projects</h2>
+    </div>
+    <div class="projects">
+
+      <div class="project">
+        <div class="project-meta">
+          <div class="project-tag">MLOps</div>
+          <h3 class="project-title">Stockout Prediction Platform</h3>
+          <a class="project-link" href="https://github.com/RamdasCoundinya0716" target="_blank" rel="noopener">View repo ↗</a>
+        </div>
+        <div class="project-body">
+          <p><strong>Problem:</strong> Retail stockouts were caught reactively, after revenue impact had already occurred.</p>
+          <p><strong>Approach:</strong> Trained an XGBoost classifier, containerized and deployed on AKS with FastAPI serving, tracked experiments in MLflow, and automated the release pipeline with GitHub Actions.</p>
+          <p><strong>Impact:</strong> 0.993 AUC model in a fully reproducible, CI/CD-driven MLOps loop from training to serving.</p>
+          <div class="project-stack">
+            <span class="chip">XGBoost</span><span class="chip">AKS</span><span class="chip">MLflow</span><span class="chip">FastAPI</span><span class="chip">GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-meta">
+          <div class="project-tag">Governance</div>
+          <h3 class="project-title">Clarip Privacy Automation</h3>
+          <a class="project-link" href="https://github.com/RamdasCoundinya0716" target="_blank" rel="noopener">View repo ↗</a>
+        </div>
+        <div class="project-body">
+          <p><strong>Problem:</strong> Privacy compliance reporting via the Clarip API was manual, repetitive, and slow.</p>
+          <p><strong>Approach:</strong> Orchestrated the API pulls and report generation with Python and Airflow, landing structured output in GCS.</p>
+          <p><strong>Impact:</strong> Saves roughly 2 hours of manual reporting work every week.</p>
+          <div class="project-stack">
+            <span class="chip">Python</span><span class="chip">Airflow</span><span class="chip">GCS</span><span class="chip">Clarip API</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-meta">
+          <div class="project-tag">Batch Pipeline</div>
+          <h3 class="project-title">NYC Taxi Data Pipeline</h3>
+          <a class="project-link" href="https://github.com/RamdasCoundinya0716" target="_blank" rel="noopener">View repo ↗</a>
+        </div>
+        <div class="project-body">
+          <p><strong>Problem:</strong> Large public trip datasets needed reliable, repeatable ingestion without manual babysitting.</p>
+          <p><strong>Approach:</strong> Built a parallelized upload pipeline into ADLS Gen2 with resume/skip logic and retry handling for partial failures.</p>
+          <p><strong>Impact:</strong> Fault-tolerant ingestion that resumes cleanly after interruption, no reruns from scratch.</p>
+          <div class="project-stack">
+            <span class="chip">ADLS Gen2</span><span class="chip">Python</span><span class="chip">Parallel Processing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-meta">
+          <div class="project-tag">Streaming · Project</div>
+          <h3 class="project-title">AWS Retail Analytics Platform</h3>
+          <a class="project-link" href="https://github.com/RamdasCoundinya0716" target="_blank" rel="noopener">View repo ↗</a>
+        </div>
+        <div class="project-body">
+          <p><strong>Problem:</strong> Explore a real-time retail analytics architecture outside the Azure production stack.</p>
+          <p><strong>Approach:</strong> Streamed events through Kinesis into Spark Structured Streaming, cataloged with Glue, served from Redshift, all provisioned via Terraform.</p>
+          <p><strong>Impact:</strong> End-to-end streaming architecture built and reasoned about at project level, not yet production-deployed.</p>
+          <div class="project-stack">
+            <span class="chip">Kinesis</span><span class="chip">Spark Structured Streaming</span><span class="chip">Glue</span><span class="chip">Redshift</span><span class="chip">Terraform</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Toolset</div>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col production">
+        <div class="skill-col-head"><span class="dot"></span><span>Production — Azure</span></div>
+        <div class="skill-list">
+          <span class="chip">ADLS Gen2</span>
+          <span class="chip">Azure Data Factory</span>
+          <span class="chip">Azure Databricks</span>
+          <span class="chip">Delta Lake</span>
+          <span class="chip">Event Hubs</span>
+          <span class="chip">PySpark</span>
+          <span class="chip">SQL</span>
+        </div>
+      </div>
+      <div class="skill-col projectlevel">
+        <div class="skill-col-head"><span class="dot"></span><span>Project-level — AWS / GCP</span></div>
+        <div class="skill-list">
+          <span class="chip">Kinesis</span>
+          <span class="chip">Glue</span>
+          <span class="chip">Redshift</span>
+          <span class="chip">Terraform</span>
+          <span class="chip">BigQuery</span>
+          <span class="chip">GCS</span>
+          <span class="chip">Airflow</span>
+        </div>
+      </div>
+    </div>
+    <p class="skill-note">Currently closing gaps in: Snowflake, dbt, Scala, Flink, Apache Iceberg, and BI tooling (Power BI / Tableau).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Background</div>
+      <h2>Education &amp; Certification</h2>
+    </div>
+    <div class="strip">
+      <div class="strip-item">
+        <div class="eyebrow">2019 – 2023</div>
+        <p class="strip-title">B.E. in Electronics &amp; Communication Engineering</p>
+        <p class="strip-sub">CGPA 9.53 / 10</p>
+      </div>
+      <div class="strip-item">
+        <div class="eyebrow">2024</div>
+        <p class="strip-title">Google Cloud Associate Data Practitioner</p>
+        <p class="strip-sub">Certified</p>
+      </div>
+      <div class="strip-item">
+        <div class="eyebrow">Jan 2023 — Present</div>
+        <p class="strip-title">Data Engineer, Tredence Analytics</p>
+        <p class="strip-sub">Bengaluru, India</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:14px;">Get in touch</div>
+    <h2 class="contact-title">Let's build the next pipeline.</h2>
+    <div class="contact-links">
+      <a href="mailto:rcoudinya@gmail.com">rcoudinya@gmail.com</a>
+      <a href="https://linkedin.com/in/ramdascoudinya" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/RamdasCoundinya0716" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="tel:+919440213075">+91 94402 13075</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ramdas Coudinya</span>
+      <span>Built &amp; deployed via GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
